@@ -1,7 +1,7 @@
 {
-  "name": "Park Tree Map",
-  "short_name": "Park Trees",
-  "description": "A tree map for our park.",
+  "name": "Margravine Cemetery Tree Map",
+  "short_name": "Margravine",
+  "description": "A map of the trees in Margravine Cemetery, London W6.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
