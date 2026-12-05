@@ -103,7 +103,7 @@ A tree is marked **Dead** if it has the `dead` tag or a `Year died`.
 - The map identifies each tree by its location, to about 1 m. Trees closer
   together than that would share an identity and sit exactly on top of
   each other, so only one could be clicked. The script moves each extra
-  tree **about 1.4 m west** so each one can be clicked.
+  tree **about 1.4 m west** (further if needed) so each one can be clicked.
 
 ## The November 2026 import
 
@@ -112,5 +112,32 @@ A tree is marked **Dead** if it has the `dead` tag or a `Year died`.
   *Populus x ontariensis*, OJ *Prunus 'Pink Perfection'*.
 - **Placed from grid reference:** LBHF2015_01 *Crataegus monogyna*,
   LBHF2015_02 *Prunus amygdalus*, LBHF2015_03 *Prunus 'Kanzan'*.
-- **Moved about 1.4 m** to separate them from a neighbour: 12 trees.
+- **Moved west** to separate them from a neighbour: 11 trees (below).
 - 91 trees with photos; 166 with an iNat link; 2 marked Dead.
+
+### Trees moved in the November 2026 import
+
+| Moved tree | Moved by | Too close to |
+|---|---|---|
+| iNat404024895 *Acer platanoides* | 1.4 m | iNat404024891 *Acer platanoides* |
+| 132868 (3079.01) *Betula pendula* | 1.4 m | 130436 *Aria edulis* (same coordinates) |
+| iNat403985771 *Carpinus betulus* | 1.4 m | iNat403985769 *Carpinus betulus* |
+| iNat404281108 *Crataegus* | 1.4 m | iNat404281097 *Crataegus* |
+| iNat404281120 *Crataegus* | 2.8 m | iNat404281088 *Crataegus* |
+| 130403 (3017) *Liquidambar styraciflua* | 1.4 m | 132866 *Betula utilis 'Jjacquemontii'* (same coordinates) |
+| iNat44359643 *Pinus sylvestris* | 1.4 m | iNat44359428 *Aesculus x carnea* (same coordinates) |
+| iNat395534689 *Prunus x sieboldii?* | 1.4 m | 131013 *Prunus x schmittii* (same coordinates) |
+| 130415 (3063) *Quercus ilex* | 1.4 m | 132867 *Ilex aquifolium* (same coordinates) |
+| iNat404306987 *Quercus robur* | 1.4 m | iNat403830847 *Quercus robur* |
+| iNat404020750 *Quercus robur* | 1.4 m | iNat404020749 *Quercus robur* |
+
+Two kinds of clash are worth checking in the tree list:
+
+- **Two different species at exactly the same coordinates** (5 pairs).
+  These are probably separate trees whose recorded locations have been
+  rounded, or copied from one tree to the other.
+- **Two iNaturalist observations of the same species, less than 1 m apart**
+  (6 trees, several with almost consecutive observation numbers). These
+  may well be the **same tree observed twice**. If so, one of each pair
+  could be dropped from the list.
+
