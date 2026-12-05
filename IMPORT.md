@@ -49,7 +49,7 @@ should be made in the tree list, and it reaches the map at the next import.
 | Tree list column             | What happens |
 |------------------------------|--------------|
 | `ref`                        | Added to the end of **Notes** as *"Ref: 132998."* (council tree ID, iNaturalist observation, etc.). The map has its own Ref, which it calculates from each tree's location. |
-| `Photos_usable`              | Becomes the map's **Photos**. The `Photos` column is **not** used, because it includes photos with no licence or an unclear one. |
+| `Photos_usable`              | Becomes the map's **Photos**, switched from iNaturalist's *medium* size (500 px) to *large* (1024 px). The `Photos` column is **not** used, because it includes photos with no licence or an unclear one. |
 | `image_owner`, `license`     | When a tree has a photo, a credit is added to **Notes**, e.g. *"Photo: zepchick (CC-BY-NC), via iNaturalist."* CC-BY licences require this credit. |
 | `height`                     | Becomes **Height**, tidied up: `05 to 9.99m` → *5–10 m*. |
 | `spread`                     | Added to **Notes**, e.g. *"Spread: 5–10 m (council survey band)."* The map's Spread field is left empty, because the map draws a circle from a single number, and a band can't honestly give one. |
