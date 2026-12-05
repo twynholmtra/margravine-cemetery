@@ -48,7 +48,7 @@ should be made in the tree list, and it reaches the map at the next import.
 
 | Tree list column             | What happens |
 |------------------------------|--------------|
-| `ref`                        | Added to the end of **Notes** as *"Ref: 132998."* (council tree ID, iNaturalist observation, etc.). The map has its own Ref, which it calculates from each tree's location. |
+| `ref`                        | Added to the end of **Notes** as *"Ref: 132998."* (council tree ID, iNaturalist observation, etc.). The map has its own Ref, which it calculates from each tree's location. An iNaturalist ref (e.g. `iNat189587854`) also becomes the tree's **iNat link**, to the observation's page on iNaturalist, which shows as "iNat" in the popup. |
 | `Photos_usable`              | Becomes the map's **Photos**, switched from iNaturalist's *medium* size (500 px) to *large* (1024 px). The `Photos` column is **not** used, because it includes photos with no licence or an unclear one. |
 | `image_owner`, `license`     | When a tree has a photo, a credit is added to **Notes**, e.g. *"Photo: zepchick (CC-BY-NC), via iNaturalist."* CC-BY licences require this credit. |
 | `height`                     | Becomes **Height**, tidied up: `05 to 9.99m` → *5–10 m*. |
@@ -113,4 +113,4 @@ A tree is marked **Dead** if it has the `dead` tag or a `Year died`.
 - **Placed from grid reference:** LBHF2015_01 *Crataegus monogyna*,
   LBHF2015_02 *Prunus amygdalus*, LBHF2015_03 *Prunus 'Kanzan'*.
 - **Moved about 1.4 m** to separate them from a neighbour: 12 trees.
-- 91 trees with photos; 2 marked Dead.
+- 91 trees with photos; 166 with an iNat link; 2 marked Dead.
