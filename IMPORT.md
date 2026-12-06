@@ -8,9 +8,9 @@ conversion script turns an export of the tree list into rows for the map's
 Sheet.
 
 This page explains what happens to each column on the way. It describes
-the first import (from the *November 2026* export). The mapping is a first
-pass, intended to show what the data looks like on the map, and it will be
-adjusted.
+the current import (the *6 December 2026* export). The mapping is still
+being worked out while the data is checked, and some choices are
+temporary.
 
 ## How an import works
 
@@ -32,8 +32,7 @@ should be made in the tree list, and it reaches the map at the next import.
 |------------------------------|----------------------------|-------|
 | `Number`                     | Number                     | Shown in the tree's popup. |
 | `Scientific name`            | Scientific name            | The first word (the genus) decides the marker colour. |
-| `Commmon name`               | Common name                | The script accepts the column name with either spelling. |
-| `Short name`                 | Short name                 | Used for the name filter. |
+| `Common name`                | Common name                | The script also accepts the earlier spelling, `Commmon name`. |
 | `Other names`                | Other names                | Currently empty in the list. |
 | `Latitude`, `Longitude`      | Latitude, Longitude        | See *Locations* below. |
 | `Year planted`               | Year planted               | Currently empty in the list. |
@@ -54,24 +53,30 @@ should be made in the tree list, and it reaches the map at the next import.
 | `height`                     | Becomes **Height**, tidied up: `05 to 9.99m` → *5–10 m*. |
 | `spread`                     | Added to **Notes**, e.g. *"Spread: 5–10 m (council survey band)."* The map's Spread field is left empty, because the map draws a circle from a single number, and a band can't honestly give one. |
 | `Months (Seasonal interest)` | Month numbers become names: `5` → *May*. |
+| `group`                      | Becomes the map's **Short name**, for now. Short name decides the label next to each marker and the Short name filter, and `group` has far fewer values, so the map is tidier for checking. Where `group` is empty, the tree list's `Short name` is used. |
+| `accuracy`                   | Added to **Notes** as *"Location accuracy: 5 m."* (including `0`), and the tree gets the *Accuracy* tag. |
+| `obs_date`                   | Added to **Notes** as *"Observed: 31 Oct 2023."* |
+| `changed`                    | Becomes a tag. See *Tags* below. |
 | `Tags`                       | See *Tags* below. |
 | `Notes`                      | Kept, with the additions above after it. |
 | `gridref_gr`                 | Used only when a tree has no latitude/longitude (see *Locations*). |
 
 ### Columns not imported (yet)
 
+`Short name` (replaced by `group` for now), `family`,
 `feature_location_gr`, `where`, `CF_location`, `CF_species`,
 `LBHF_species`, `RSdoc_species_gr`, `RS_comment`, `inat_species`,
-`identifier`, `notable`, `changed`, `Google link`, `Map link`,
-`Google Maps link`, `TR`, `CF_comment`, `Photos`, `sortorder`.
+`identifier`, `notable`, `Google link`, `Map link`, `Google Maps link`,
+`TR`, `CF_comment`, `Photos`, `sortorder`.
 
 Some of these may appear on the map later, either as tags, in Notes, or
 as fields of their own in the tree popup.
 
 ## Tags
 
-On the map, tags become filters. Most tags in the tree list are working
-notes for checking the data, so they're left out:
+On the map, tags become filters. In the Tags filter, ticking a tag shows
+only the trees that have it. So ticking *Include* hides the supplementary
+records, which helps when looking for near-duplicates.
 
 | Tree list tag      | On the map |
 |--------------------|------------|
@@ -81,17 +86,36 @@ notes for checking the data, so they're left out:
 | `species_unsure`   | *Species unsure* |
 | `species_checked`  | *Species checked* |
 | `recent?`          | *Possibly recent planting* |
+| `include`          | *Include* |
+| `supplementary`    | *Supplementary* |
+| `check_location`   | *Check location* |
 | `dead`             | Not a tag. The tree's **Condition** becomes *Dead*, which gives it a grey marker. |
 | `small`, `medium`, `tall`, `bigger` | Left out. The council height band is shown under Height instead. |
-| `new`              | **Left out, deliberately.** On the map, any tag containing "New" marks a *newly planted* tree with a diamond-shaped marker. In the tree list, `new` means new to the list, so it would mislabel those trees. |
-| `check_location`, `include`, `supplementary`, `check_now`, `changed`, `renamed`, `added`, `spelling`, `not_listed_by_RS`, `not_listed_in_2021`, `LBHF` | Left out (working notes). |
+| `added_species`, `added`, `changed`, `spelling`, `renamed` | Left out of Tags, because they repeat the `changed` column, which becomes the tags below. |
+| `check_now`, `not_listed_by_RS`, `not_listed_in_2021`, `LBHF` | Left out (working notes). |
+
+These tags come from other columns:
+
+| From | On the map |
+|------|------------|
+| `accuracy` has a value | *Accuracy* |
+| `changed` = `added_species` | *Changed: added species* |
+| `changed` = `added` | *Changed: added* |
+| `changed` = `changed` | *Changed: corrected* |
+| `changed` = `spelling` | *Changed: spelling* |
+| `changed` = `renamed` | *Changed: renamed* |
+
+The tree list used to have a `new` tag, now renamed `added_species`. It must
+never reach the map as "new": any tag containing "New" marks a *newly
+planted* tree with a diamond-shaped marker.
 
 A tag the script doesn't recognise is kept as it is, and the report lists
 it so the mapping can be updated.
 
 ## Condition
 
-A tree is marked **Dead** if it has the `dead` tag or a `Year died`.
+A tree is marked **Dead** if it has the `dead` tag, a `Year died`, or
+`dead` in the Condition column.
 
 ## Locations
 
@@ -105,7 +129,7 @@ A tree is marked **Dead** if it has the `dead` tag or a `Year died`.
   each other, so only one could be clicked. The script moves each extra
   tree **about 1.4 m west** (further if needed) so each one can be clicked.
 
-## The November 2026 import
+## The 6 December 2026 import
 
 - 487 rows in the tree list; **484 trees** on the map.
 - **Skipped (no location):** OJ *Ailanthus altissima*, iNat416706873
@@ -113,9 +137,10 @@ A tree is marked **Dead** if it has the `dead` tag or a `Year died`.
 - **Placed from grid reference:** LBHF2015_01 *Crataegus monogyna*,
   LBHF2015_02 *Prunus amygdalus*, LBHF2015_03 *Prunus 'Kanzan'*.
 - **Moved west** to separate them from a neighbour: 11 trees (below).
-- 91 trees with photos; 166 with an iNat link; 2 marked Dead.
+- 91 trees with photos; 166 with an iNat link; 167 with an accuracy
+  value; 3 marked Dead.
 
-### Trees moved in the November 2026 import
+### Trees moved apart
 
 | Moved tree | Moved by | Too close to |
 |---|---|---|
@@ -128,7 +153,7 @@ A tree is marked **Dead** if it has the `dead` tag or a `Year died`.
 | iNat44359643 *Pinus sylvestris* | 1.4 m | iNat44359428 *Aesculus x carnea* (same coordinates) |
 | iNat395534689 *Prunus x sieboldii?* | 1.4 m | 131013 *Prunus x schmittii* (same coordinates) |
 | 130415 (3063) *Quercus ilex* | 1.4 m | 132867 *Ilex aquifolium* (same coordinates) |
-| iNat404306987 *Quercus robur* | 1.4 m | iNat403830847 *Quercus robur* |
+| iNat403830847 *Quercus robur* | 1.4 m | iNat404306987 *Quercus robur* |
 | iNat404020750 *Quercus robur* | 1.4 m | iNat404020749 *Quercus robur* |
 
 Two kinds of clash are worth checking in the tree list:
@@ -138,6 +163,7 @@ Two kinds of clash are worth checking in the tree list:
   rounded, or copied from one tree to the other.
 - **Two iNaturalist observations of the same species, less than 1 m apart**
   (6 trees, several with almost consecutive observation numbers). These
-  may well be the **same tree observed twice**. If so, one of each pair
-  could be dropped from the list.
+  may well be the **same tree observed twice**. Both are kept for now,
+  because they have different photos. One of each pair can be marked
+  `supplementary`.
 
