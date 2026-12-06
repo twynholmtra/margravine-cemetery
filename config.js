@@ -11,7 +11,7 @@
 // PARK_NAME is just the park's name (e.g. 'Lillie Park'). The app appends
 // " tree map" where it needs the full title.
 const PARK_NAME        = 'Margravine Cemetery';
-const PARK_DESCRIPTION = 'The trees of Margravine Cemetery, London W6, catalogued by the Friends of Margravine Cemetery.';
+const PARK_DESCRIPTION = 'A beautiful Victorian cemetery in Hammersmith, dating back to 1869, cared for by the Friends of Margravine Cemetery since 2006. Tree details are based on 2021 Council data, and may be out of date or inaccurate. We are in the process of checking the data.';
 // Optional. Leave as '' to hide the email contact from the Info panel
 // and the feedback "Send email instead" link.
 const CONTACT_EMAIL    = 'info@margravinecemetery.org.uk';
