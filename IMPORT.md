@@ -124,6 +124,8 @@ A tree is marked **Dead** if it has the `dead` tag, a `Year died`, or
   latitude/longitude. Checked against trees that have both, the conversion
   agrees to within about 2 m.
 - A tree with neither is **skipped**, because it can't be placed on the map.
+- If a tree's latitude and longitude are the wrong way round, the script
+  swaps them back and lists the tree in its report.
 - The map identifies each tree by its location, to about 1 m. Trees closer
   together than that would share an identity and sit exactly on top of
   each other, so only one could be clicked. The script moves each extra
@@ -131,14 +133,18 @@ A tree is marked **Dead** if it has the `dead` tag, a `Year died`, or
 
 ## The 6 December 2026 import
 
-- 487 rows in the tree list; **484 trees** on the map.
-- **Skipped (no location):** OJ *Ailanthus altissima*, iNat416706873
-  *Populus x ontariensis*, OJ *Prunus 'Pink Perfection'*.
+- 487 rows in the tree list; **485 trees** on the map.
+- **Skipped (no location):** OJ *Ailanthus altissima*, OJ *Prunus 'Pink
+  Perfection'*.
+- **Latitude and longitude swapped back:** iNat416706873 *Populus x
+  ontariensis*.
 - **Placed from grid reference:** LBHF2015_01 *Crataegus monogyna*,
   LBHF2015_02 *Prunus amygdalus*, LBHF2015_03 *Prunus 'Kanzan'*.
 - **Moved west** to separate them from a neighbour: 11 trees (below).
-- 91 trees with photos; 166 with an iNat link; 167 with an accuracy
+- 117 trees with photos; 167 with an iNat link; 168 with an accuracy
   value; 3 marked Dead.
+- 25 of the trees with photos have no photographer or licence in the
+  list, so their Notes carry no photo credit.
 
 ### Trees moved apart
 
