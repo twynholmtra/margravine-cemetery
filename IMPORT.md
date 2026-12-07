@@ -59,7 +59,7 @@ should be made in the tree list, and it reaches the map at the next import.
 | `Photos_usable`              | Becomes the map's **Photos**, switched from iNaturalist's *medium* size (500 px) to *large* (1024 px). The `Photos` column is **not** used, because it includes photos with no licence or an unclear one. |
 | `image_owner`, `license`     | When a tree has a photo, a credit is added to **Notes**, e.g. *"Photo: zepchick (CC-BY-NC), via iNaturalist."* CC-BY licences require this credit. |
 | `height`                     | Becomes **Height**, tidied up: `05 to 9.99m` → *5–10 m*. |
-| `spread`                     | Becomes **Spread** (the width of the canopy circle the map can draw), using the **top** of the council band, because the survey is several years old: `0 to 4.99m` → 5, `5 to 9.99m` → 10, `10 to 15m` → 15, `More than 15.1m` → 20 (a guess, as that band has no top). The band itself is also added to **Notes**, e.g. *"Spread: 5–10 m (council survey band)."*, as a reminder that the circle is an estimate. |
+| `spread`                     | Becomes **Spread** (the width of the canopy circle the map can draw), using the **top** of the council band, because the survey is several years old: `0 to 4.99m` → 5, `5 to 9.99m` → 10, `10 to 15m` → 15, `More than 15.1m` → 15 (that band has no top). The band itself is also added to **Notes**, e.g. *"Spread: 5–10 m (council survey band)."*, as a reminder that the circle is an estimate. |
 | `Months (Seasonal interest)` | Month numbers become names: `5` → *May*. |
 | `accuracy`                   | Added to **Notes** as *"Location accuracy: 5 m."* (including `0`), and the tree gets the *Accuracy* tag. |
 | `obs_date`                   | Added to **Notes** as *"Observed: 31 Oct 2023."* |
@@ -133,6 +133,8 @@ A tree is marked **Dead** if it has the `dead` tag, a `Year died`, or
   latitude/longitude. Checked against trees that have both, the conversion
   agrees to within about 2 m.
 - A tree with neither is **skipped**, because it can't be placed on the map.
+- Where a tree has both, the script checks that its latitude/longitude is
+  within 20 m of its grid reference, and lists any that aren't.
 - Stray punctuation after a coordinate (e.g. `51.48832,`) is removed, and
   the tree is listed in the report.
 - If a tree's latitude and longitude are the wrong way round, the script
