@@ -39,6 +39,8 @@ should be made in the tree list, and it reaches the map at the next import.
 | `Number`                     | Number                     | Shown in the tree's popup. |
 | `Scientific name`            | Scientific name            | The first word (the genus) decides the marker colour. |
 | `Common name`                | Common name                | The script also accepts the earlier spelling, `Commmon name`. |
+| `Short name`                 | Short name                 | Decides the label next to each marker, and the Short name filter. |
+| `group`                      | Group                      | A column of the map's own, after Short name. It will become a dropdown filter on the map. |
 | `Other names`                | Other names                | Currently empty in the list. |
 | `Latitude`, `Longitude`      | Latitude, Longitude        | See *Locations* below. |
 | `Year planted`               | Year planted               | Currently empty in the list. |
@@ -57,9 +59,8 @@ should be made in the tree list, and it reaches the map at the next import.
 | `Photos_usable`              | Becomes the map's **Photos**, switched from iNaturalist's *medium* size (500 px) to *large* (1024 px). The `Photos` column is **not** used, because it includes photos with no licence or an unclear one. |
 | `image_owner`, `license`     | When a tree has a photo, a credit is added to **Notes**, e.g. *"Photo: zepchick (CC-BY-NC), via iNaturalist."* CC-BY licences require this credit. |
 | `height`                     | Becomes **Height**, tidied up: `05 to 9.99m` → *5–10 m*. |
-| `spread`                     | Added to **Notes**, e.g. *"Spread: 5–10 m (council survey band)."* The map's Spread field is left empty, because the map draws a circle from a single number, and a band can't honestly give one. |
+| `spread`                     | Becomes **Spread** (the width of the canopy circle the map can draw), using the **top** of the council band, because the survey is several years old: `0 to 4.99m` → 5, `5 to 9.99m` → 10, `10 to 15m` → 15, `More than 15.1m` → 20 (a guess, as that band has no top). The band itself is also added to **Notes**, e.g. *"Spread: 5–10 m (council survey band)."*, as a reminder that the circle is an estimate. |
 | `Months (Seasonal interest)` | Month numbers become names: `5` → *May*. |
-| `group`                      | Becomes the map's **Short name**, for now. Short name decides the label next to each marker and the Short name filter, and `group` has far fewer values, so the map is tidier for checking. Where `group` is empty, the tree list's `Short name` is used. |
 | `accuracy`                   | Added to **Notes** as *"Location accuracy: 5 m."* (including `0`), and the tree gets the *Accuracy* tag. |
 | `obs_date`                   | Added to **Notes** as *"Observed: 31 Oct 2023."* |
 | `changed`                    | Becomes a tag. See *Tags* below. |
@@ -69,7 +70,7 @@ should be made in the tree list, and it reaches the map at the next import.
 
 ### Columns not imported (yet)
 
-`Short name` (replaced by `group` for now), `family`,
+`family`,
 `feature_location_gr`, `where`, `CF_location`, `CF_species`,
 `LBHF_species`, `RSdoc_species_gr`, `RS_comment`, `inat_species`,
 `identifier`, `notable`, `Google link`, `Map link`, `Google Maps link`,
