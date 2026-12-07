@@ -54,3 +54,7 @@ const ENABLE_CONTRIBUTOR_GATE = true;
 const CUSTOM_FIELDS = [
   { column: 'Group', label: 'Group', inFilter: true, inPopup: true },
 ];
+
+// Clive asked for badges on the hover label's second line: 📷 for a photo,
+// [iNat] for an iNat link, [Supp] for the "Supplementary" tag.
+const HOVER_LABEL_EXTRAS = true;
