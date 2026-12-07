@@ -134,7 +134,9 @@ A tree is marked **Dead** if it has the `dead` tag, a `Year died`, or
   agrees to within about 2 m.
 - A tree with neither is **skipped**, because it can't be placed on the map.
 - Where a tree has both, the script checks that its latitude/longitude is
-  within 20 m of its grid reference, and lists any that aren't.
+  within 20 m of its grid reference. If it isn't, the grid reference is
+  used instead, and the tree is listed in the report. (Across the council
+  trees the two agree to within about 3 m.)
 - Stray punctuation after a coordinate (e.g. `51.48832,`) is removed, and
   the tree is listed in the report.
 - If a tree's latitude and longitude are the wrong way round, the script
@@ -157,7 +159,9 @@ A tree is marked **Dead** if it has the `dead` tag, a `Year died`, or
   ontariensis*.
 - **Coordinates tidied:** iNat407091590 *Ulmus* (latitude `51.48832,`).
 - **Placed from grid reference:** LBHF2015_01 *Crataegus monogyna*,
-  LBHF2015_02 *Prunus amygdalus*, LBHF2015_03 *Prunus 'Kanzan'*.
+  LBHF2015_02 *Prunus amygdalus*, LBHF2015_03 *Prunus 'Kanzan'*. Their
+  longitudes in the tree list were all about 178 m too far west (by exactly
+  the same amount), so their grid references are used instead.
 - **Moved west** to separate them from a neighbour: 11 trees (below).
 - 191 trees with photos; 168 with an iNat link; 169 with an accuracy
   value; 23 notable; 3 marked Dead.
