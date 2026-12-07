@@ -12,6 +12,12 @@ the current import (the *6 December 2026* export). The mapping is still
 being worked out while the data is checked, and some choices are
 temporary.
 
+## Duplicate rows
+
+A row that is an exact copy of another (the same in every column) is
+dropped. Rows that share a `ref` but differ are all kept, and the report
+lists them so they can be checked.
+
 ## How an import works
 
 1. Export the tree list's **Trees** tab as CSV.
@@ -89,16 +95,18 @@ records, which helps when looking for near-duplicates.
 | `include`          | *Include* |
 | `supplementary`    | *Supplementary* |
 | `check_location`   | *Check location* |
+| `check_now`        | *Check now* |
 | `dead`             | Not a tag. The tree's **Condition** becomes *Dead*, which gives it a grey marker. |
 | `small`, `medium`, `tall`, `bigger` | Left out. The council height band is shown under Height instead. |
 | `added_species`, `added`, `changed`, `spelling`, `renamed` | Left out of Tags, because they repeat the `changed` column, which becomes the tags below. |
-| `check_now`, `not_listed_by_RS`, `not_listed_in_2021`, `LBHF` | Left out (working notes). |
+| `not_listed_by_RS`, `not_listed_in_2021`, `LBHF` | Left out (working notes). |
 
 These tags come from other columns:
 
 | From | On the map |
 |------|------------|
 | `accuracy` has a value | *Accuracy* |
+| `notable` has a value (e.g. `TO/website`) | *Notable* |
 | `changed` = `added_species` | *Changed: added species* |
 | `changed` = `added` | *Changed: added* |
 | `changed` = `changed` | *Changed: corrected* |
@@ -124,6 +132,8 @@ A tree is marked **Dead** if it has the `dead` tag, a `Year died`, or
   latitude/longitude. Checked against trees that have both, the conversion
   agrees to within about 2 m.
 - A tree with neither is **skipped**, because it can't be placed on the map.
+- Stray punctuation after a coordinate (e.g. `51.48832,`) is removed, and
+  the tree is listed in the report.
 - If a tree's latitude and longitude are the wrong way round, the script
   swaps them back and lists the tree in its report.
 - The map identifies each tree by its location, to about 1 m. Trees closer
@@ -131,19 +141,24 @@ A tree is marked **Dead** if it has the `dead` tag, a `Year died`, or
   each other, so only one could be clicked. The script moves each extra
   tree **about 1.4 m west** (further if needed) so each one can be clicked.
 
-## The 6 December 2026 import
+## The 7 December 2026 import
 
-- 487 rows in the tree list; **485 trees** on the map.
+- 579 rows in the tree list, of which 91 were exact duplicates; **486
+  trees** on the map.
+- **Same ref, different values:** iNat407091590 *Ulmus* appears twice,
+  with latitude 51.48836 / 51.48832 and accuracy 8 / 5. Both are on the
+  map, about 4 m apart.
 - **Skipped (no location):** OJ *Ailanthus altissima*, OJ *Prunus 'Pink
   Perfection'*.
 - **Latitude and longitude swapped back:** iNat416706873 *Populus x
   ontariensis*.
+- **Coordinates tidied:** iNat407091590 *Ulmus* (latitude `51.48832,`).
 - **Placed from grid reference:** LBHF2015_01 *Crataegus monogyna*,
   LBHF2015_02 *Prunus amygdalus*, LBHF2015_03 *Prunus 'Kanzan'*.
 - **Moved west** to separate them from a neighbour: 11 trees (below).
-- 117 trees with photos; 167 with an iNat link; 168 with an accuracy
-  value; 3 marked Dead.
-- 25 of the trees with photos have no photographer or licence in the
+- 191 trees with photos; 168 with an iNat link; 169 with an accuracy
+  value; 23 notable; 3 marked Dead.
+- 29 of the trees with photos have no photographer or licence in the
   list, so their Notes carry no photo credit.
 
 ### Trees moved apart
@@ -157,9 +172,9 @@ A tree is marked **Dead** if it has the `dead` tag, a `Year died`, or
 | iNat404281120 *Crataegus* | 2.8 m | iNat404281088 *Crataegus* |
 | 130403 (3017) *Liquidambar styraciflua* | 1.4 m | 132866 *Betula utilis 'Jjacquemontii'* (same coordinates) |
 | iNat44359643 *Pinus sylvestris* | 1.4 m | iNat44359428 *Aesculus x carnea* (same coordinates) |
-| iNat395534689 *Prunus x sieboldii?* | 1.4 m | 131013 *Prunus x schmittii* (same coordinates) |
+| 131013 *Prunus x schmittii* | 1.4 m | iNat395534689 *Prunus x sieboldii?* (same coordinates) |
 | 130415 (3063) *Quercus ilex* | 1.4 m | 132867 *Ilex aquifolium* (same coordinates) |
-| iNat403830847 *Quercus robur* | 1.4 m | iNat404306987 *Quercus robur* |
+| iNat404306987 *Quercus robur* | 1.4 m | iNat403830847 *Quercus robur* |
 | iNat404020750 *Quercus robur* | 1.4 m | iNat404020749 *Quercus robur* |
 
 Two kinds of clash are worth checking in the tree list:
