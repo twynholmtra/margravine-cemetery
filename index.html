@@ -1716,6 +1716,7 @@
     upstream. See docs/04-configure-app.md and docs/11-keeping-up-to-date.md.
   -->
   <script src="config.js"></script>
+  <script src="family-colours.js"></script> <!-- TEMPORARY demo: ?scheme=family -->
   <script>
   // Derived from config.js — do not edit.
   const GITHUB_PHOTOS_BASE_URL =
@@ -3368,7 +3369,7 @@
         return !isNaN(lat) && !isNaN(lng);
       });
 
-    const colourMap = buildColourMap(trees);
+    const colourMap = (window.familyColourMap || buildColourMap)(trees); // familyColourMap: temporary ?scheme=family demo
     treeColourMap = colourMap;
     const bounds = [];
 
