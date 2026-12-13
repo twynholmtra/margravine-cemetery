@@ -8,15 +8,23 @@ conversion script turns an export of the tree list into rows for the map's
 Sheet.
 
 This page explains what happens to each column on the way. It describes
-the current import (the *6 December 2026* export). The mapping is still
+the current import (the *13 December 2026* export). The mapping is still
 being worked out while the data is checked, and some choices are
 temporary.
 
 ## Duplicate rows
 
-A row that is an exact copy of another (the same in every column) is
-dropped. Rows that share a `ref` but differ are all kept, and the report
-lists them so they can be checked.
+- **Rows in an older layout:** a row whose last column (`sortorder`) is
+  empty is left over from an older layout of the list, pasted below the
+  current rows. Its values sit a column or more to the right of where they
+  belong. Each one copies a row that is also in the current layout, so these
+  rows are dropped, and the report lists them.
+- **Exact copies:** a row that is the same as another in every column is
+  dropped.
+- **Same ref, different values:** rows that share a `ref` but differ are all
+  kept, and the report lists them so they can be checked. Since the
+  13 December list, several records often share a ref on purpose (e.g. seven
+  insect records on one poplar, all `3034D`).
 
 ## How an import works
 
@@ -26,9 +34,11 @@ lists them so they can be checked.
    it doesn't recognise).
 3. Replace all the tree rows in the map's Sheet with the new CSV.
 
-Every import **replaces everything**. Nobody edits trees in the map
-itself, so the tree list stays the single source of truth. Any correction
-should be made in the tree list, and it reaches the map at the next import.
+Every import **replaces everything**, including any edits or photos added
+in the map since the last import. While imports continue, the tree list is
+the single source of truth: any correction should be made there, and it
+reaches the map at the next import. Once the imports stop, trees will be
+edited in the map or the Sheet instead.
 
 ## Column by column
 
@@ -40,7 +50,8 @@ should be made in the tree list, and it reaches the map at the next import.
 | `Scientific name`            | Scientific name            | The first word (the genus) decides the marker colour. |
 | `Common name`                | Common name                | The script also accepts the earlier spelling, `Commmon name`. |
 | `Short name`                 | Short name                 | Decides the label next to each marker, and the Short name filter. |
-| `group`                      | Group                      | A column of the map's own, after Short name. It will become a dropdown filter on the map. |
+| `group`                      | Group                      | A column of the map's own, after Short name. Shown in the popup and as a dropdown filter. |
+| `where`                      | Where                      | A column of the map's own, after Longitude, e.g. `NE::171`. For reading the Sheet; not shown on the map. |
 | `Other names`                | Other names                | Currently empty in the list. |
 | `Latitude`, `Longitude`      | Latitude, Longitude        | See *Locations* below. |
 | `Year planted`               | Year planted               | Currently empty in the list. |
@@ -55,7 +66,9 @@ should be made in the tree list, and it reaches the map at the next import.
 
 | Tree list column             | What happens |
 |------------------------------|--------------|
-| `ref`                        | Added to the end of **Notes** as *"Ref: 132998."* (council tree ID, iNaturalist observation, etc.). The map has its own Ref, which it calculates from each tree's location. An iNaturalist ref (e.g. `iNat189587854`) also becomes the tree's **iNat link**, to the observation's page on iNaturalist, which shows as "iNat" in the popup. |
+| `ref`                        | Added to the end of **Notes** as *"Ref: 3091D."*, so it can be found with the map's search. The map has its own Ref, which it calculates from each tree's location, so the list's refs don't need to be unique. A ref ending in `D` (or `D?`) also makes the record **Supplementary** (see *Tags*). |
+| `feature_location_gr`        | An iNaturalist observation number there (e.g. `iNat189587854`) becomes the tree's **iNat link**, to the observation's page on iNaturalist ("iNat" in the popup), and gives the tree the *iNaturalist* tag. Older lists had this in `ref`, which the script still accepts. |
+| `Description`                | Becomes **Description**, a column of the map's own after Notes, shown in the popup. The list's Markdown is tidied into plain text: `[text](link)` becomes *text (link)*, the `*` and `_` emphasis marks are removed, and paragraphs are run together. |
 | `Photos_usable`              | Becomes the map's **Photos**, switched from iNaturalist's *medium* size (500 px) to *large* (1024 px). The `Photos` column is **not** used, because it includes photos with no licence or an unclear one. |
 | `image_owner`, `license`     | When a tree has a photo, a credit is added to **Notes**, e.g. *"Photo: zepchick (CC-BY-NC), via iNaturalist."* CC-BY licences require this credit. |
 | `height`                     | Becomes **Height**, tidied up: `05 to 9.99m` → *5–10 m*. |
@@ -66,12 +79,11 @@ should be made in the tree list, and it reaches the map at the next import.
 | `changed`                    | Becomes a tag. See *Tags* below. |
 | `Tags`                       | See *Tags* below. |
 | `Notes`                      | Kept, with the additions above after it. |
-| `gridref_gr`                 | Used only when a tree has no latitude/longitude (see *Locations*). |
+| `gridref_gr`                 | Used to check, or supply, the tree's location (see *Locations*). A value that isn't a grid reference (some rows have the observation date here) is ignored, and the report lists it. |
 
 ### Columns not imported (yet)
 
-`family`,
-`feature_location_gr`, `where`, `CF_location`, `CF_species`,
+`family`, `CF_location`, `CF_species`,
 `LBHF_species`, `RSdoc_species_gr`, `RS_comment`, `inat_species`,
 `identifier`, `notable`, `Google link`, `Map link`, `Google Maps link`,
 `TR`, `CF_comment`, `Photos`, `sortorder`.
@@ -88,7 +100,7 @@ records, which helps when looking for near-duplicates.
 | Tree list tag      | On the map |
 |--------------------|------------|
 | `Memorial`         | *Memorial* |
-| `iNaturalist`      | *iNaturalist* |
+| `iNaturalist`      | *iNaturalist* (also added to every tree with an iNat link, since the 13 December list no longer carries this tag) |
 | `species_assumed`  | *Species assumed* |
 | `species_unsure`   | *Species unsure* |
 | `species_checked`  | *Species checked* |
@@ -97,9 +109,10 @@ records, which helps when looking for near-duplicates.
 | `supplementary`    | *Supplementary* |
 | `check_location`   | *Check location* |
 | `check_now`        | *Check now* |
+| `location_checked` | *Location checked* |
 | `dead`             | Not a tag. The tree's **Condition** becomes *Dead*, which gives it a grey marker. |
 | `small`, `medium`, `tall`, `bigger` | Left out. The council height band is shown under Height instead. |
-| `added_species`, `added`, `changed`, `spelling`, `renamed` | Left out of Tags, because they repeat the `changed` column, which becomes the tags below. |
+| `added_species`, `added`, `changed`, `spelling`, `renamed`, `unsure` | Left out of Tags, because they repeat the `changed` column, which becomes the tags below. |
 | `not_listed_by_RS`, `not_listed_in_2021`, `LBHF` | Left out (working notes). |
 
 These tags come from other columns:
@@ -113,6 +126,9 @@ These tags come from other columns:
 | `changed` = `changed` | *Changed: corrected* |
 | `changed` = `spelling` | *Changed: spelling* |
 | `changed` = `renamed` | *Changed: renamed* |
+| `changed` = `unsure` | *Changed: unsure* |
+| `ref` ends in `D` or `D?` | *Supplementary*. If the record is also tagged `include`, *Include* is removed, and the report lists it. |
+| `feature_location_gr` holds an iNaturalist observation | *iNaturalist* |
 
 The tree list used to have a `new` tag, now renamed `added_species`. It must
 never reach the map as "new": any tag containing "New" marks a *newly
@@ -120,6 +136,12 @@ planted* tree with a diamond-shaped marker.
 
 A tag the script doesn't recognise is kept as it is, and the report lists
 it so the mapping can be updated.
+
+## Garbled characters
+
+Some text in the list has been through the wrong character encoding on the
+way, e.g. `â€“` instead of `–`, or `æ§²è•¨Miu` instead of `槲蕨Miu`. The
+script repairs these in every column.
 
 ## Condition
 
@@ -146,52 +168,58 @@ A tree is marked **Dead** if it has the `dead` tag, a `Year died`, or
   each other, so only one could be clicked. The script moves each extra
   tree **about 1.4 m west** (further if needed) so each one can be clicked.
 
-## The 7 December 2026 import
+## The 13 December 2026 import
 
-- 579 rows in the tree list, of which 91 were exact duplicates; **486
-  trees** on the map.
-- **Same ref, different values:** iNat407091590 *Ulmus* appears twice,
-  with latitude 51.48836 / 51.48832 and accuracy 8 / 5. Both are on the
-  map, about 4 m apart.
-- **Skipped (no location):** OJ *Ailanthus altissima*, OJ *Prunus 'Pink
-  Perfection'*.
-- **Latitude and longitude swapped back:** iNat416706873 *Populus x
-  ontariensis*.
-- **Coordinates tidied:** iNat407091590 *Ulmus* (latitude `51.48832,`).
-- **Placed from grid reference:** LBHF2015_01 *Crataegus monogyna*,
-  LBHF2015_02 *Prunus amygdalus*, LBHF2015_03 *Prunus 'Kanzan'*. Their
-  longitudes in the tree list were all about 178 m too far west (by exactly
-  the same amount), so their grid references are used instead.
-- **Moved west** to separate them from a neighbour: 11 trees (below).
-- 191 trees with photos; 168 with an iNat link; 169 with an accuracy
-  value; 23 notable; 3 marked Dead.
-- 29 of the trees with photos have no photographer or licence in the
+- 631 rows in the tree list. 92 were in the older layout (91 iNaturalist
+  records still with `iNat…` refs, and one copy of council tree 130496), so
+  they were dropped. **537 trees** on the map.
+- **Ref ends in D but tagged include** (made Supplementary): 3216D
+  *Crataegus wattiana*, 3271D? *Prunus avium*.
+- **Same observation twice:** iNat404020770 (*Pinus*, ref 3027D) and
+  iNat404306990 each appear in two rows with slightly different values.
+  Both rows are on the map.
+- **Observation date in `gridref_gr`** (ignored): 13 rows, e.g. 3200D,
+  706.1, 3112D, 81708.
+- **Skipped (no location):** 139716TR *Ailanthus altissima*, 139721TR
+  *Prunus 'Pink Perfection'*.
+- **Latitude and longitude swapped back:** 3182D *Populus x ontariensis*.
+- **Coordinates tidied:** 81590 *Ulmus* (latitude `51.48832,`).
+- **Placed from grid reference:** 3331.01FOMC *Crataegus monogyna* and
+  3151.01RS *Prunus amygdalus*. Their longitudes in the list are still about
+  178 m too far west, so their grid references are used instead.
+- **Moved west** to separate them from a neighbour: 19 trees (below).
+- 243 trees with photos; 218 with an iNat link; 136 with a Description;
+  516 with a Where; 220 with an accuracy value; 315 with a Number; 20
+  notable; 3 marked Dead.
+- 31 of the trees with photos have no photographer or licence in the
   list, so their Notes carry no photo credit.
 
 ### Trees moved apart
 
 | Moved tree | Moved by | Too close to |
 |---|---|---|
-| iNat404024895 *Acer platanoides* | 1.4 m | iNat404024891 *Acer platanoides* |
-| 132868 (3079.01) *Betula pendula* | 1.4 m | 130436 *Aria edulis* (same coordinates) |
-| iNat403985771 *Carpinus betulus* | 1.4 m | iNat403985769 *Carpinus betulus* |
-| iNat404281108 *Crataegus* | 1.4 m | iNat404281097 *Crataegus* |
-| iNat404281120 *Crataegus* | 2.8 m | iNat404281088 *Crataegus* |
-| 130403 (3017) *Liquidambar styraciflua* | 1.4 m | 132866 *Betula utilis 'Jjacquemontii'* (same coordinates) |
-| iNat44359643 *Pinus sylvestris* | 1.4 m | iNat44359428 *Aesculus x carnea* (same coordinates) |
-| 131013 *Prunus x schmittii* | 1.4 m | iNat395534689 *Prunus x sieboldii?* (same coordinates) |
-| 130415 (3063) *Quercus ilex* | 1.4 m | 132867 *Ilex aquifolium* (same coordinates) |
-| iNat404306987 *Quercus robur* | 1.4 m | iNat403830847 *Quercus robur* |
-| iNat404020750 *Quercus robur* | 1.4 m | iNat404020749 *Quercus robur* |
+| 715.2D *Acer platanoides* | 1.4 m | 715.1 *Acer platanoides* |
+| 132868 *Betula pendula* | 1.4 m | 130436 *Aria edulis* (same coordinates) |
+| 82137 *Betula pendula* | 1.4 m | 82144 *Betula pendula* |
+| 717.2D *Carpinus betulus* | 1.4 m | 717.1 *Carpinus betulus* |
+| 708.3D *Crataegus* | 1.4 m | 708.2D *Crataegus* |
+| 708.4D *Crataegus* | 2.8 m | 708.1 *Crataegus* |
+| 720.2D *Fagus sylvatica* | 1.4 m | 720.1 *Fagus sylvatica* |
+| 130403 *Liquidambar styraciflua* | 1.4 m | 132866 *Betula utilis 'Jjacquemontii'* (same coordinates) |
+| 89643 *Pinus sylvestris* | 1.4 m | 89428 *Aesculus x carnea* (same coordinates) |
+| 3027D *Pinus sylvestris* | 1.4 m | 3027D *Pinus sylvestris* (the same observation, iNat404020770, twice) |
+| 131023 *Platanus x hispanica* | 1.4 m | 87733 *Crataegus monogyna* |
+| 3206D *Prunus x sieboldii?* | 1.4 m | 131013 *Prunus x schmittii* (same coordinates) |
+| 130415 *Quercus ilex* | 1.4 m | 132867 *Ilex aquifolium* (same coordinates) |
+| 706.2D *Quercus robur* | 1.4 m | 706.4D *Quercus robur?* |
+| 719.1 *Quercus robur* | 1.4 m | 706.1 *Quercus robur* |
+| 719.2D *Quercus robur* | 2.8 m | 706.1 *Quercus robur* |
+| 701.2D *Quercus robur* | 1.4 m | 701.1 *Quercus robur* |
+| 716.2D *Rosa* | 1.4 m | 716.1 *Rosa* |
+| 716.3D *Rosa* | 2.8 m | 716.1 *Rosa* |
 
-Two kinds of clash are worth checking in the tree list:
-
-- **Two different species at exactly the same coordinates** (5 pairs).
-  These are probably separate trees whose recorded locations have been
-  rounded, or copied from one tree to the other.
-- **Two iNaturalist observations of the same species, less than 1 m apart**
-  (6 trees, several with almost consecutive observation numbers). These
-  may well be the **same tree observed twice**. Both are kept for now,
-  because they have different photos. One of each pair can be marked
-  `supplementary`.
-
+Most of these are iNaturalist records of insects or galls on the same tree,
+already marked as supplementary (`D`). The ones worth checking in the list
+are the **different species at exactly the same coordinates** (5 pairs),
+which are probably separate trees whose locations have been rounded or
+copied from one to the other.

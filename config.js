@@ -53,6 +53,8 @@ const ENABLE_CONTRIBUTOR_GATE = true;
 // See docs/05-database-fields.md#adding-columns-of-your-own.
 const CUSTOM_FIELDS = [
   { column: 'Group', label: 'Group', inFilter: true, inPopup: true },
+  // Clive's iNaturalist descriptions (imported from his Description column).
+  { column: 'Description', label: 'Description', inPopup: true },
 ];
 
 // Clive asked for badges on the hover label's second line: 📷 for a photo,
