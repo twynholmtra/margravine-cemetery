@@ -137,6 +137,25 @@ planted* tree with a diamond-shaped marker.
 A tag the script doesn't recognise is kept as it is, and the report lists
 it so the mapping can be updated.
 
+## Possible duplicates: records close together
+
+At each import the script lists the iNaturalist records that are within
+**8 m** of another record (a council tree or another iNaturalist record),
+where **neither ref has a D suffix**. Two "main" records this close may be
+the same tree recorded twice. Records already marked D are left out on
+both sides, because those pairs have been dealt with.
+
+Distances use the locations as imported, before any trees are moved apart
+(see *Locations*). The list is split in two:
+
+- **Near a record of the same genus:** the likely duplicates. The table
+  shows the nearest record of that genus.
+- **Near other kinds of tree only:** probably separate trees growing close
+  together, but worth a glance where locations are less accurate.
+
+"Records within 8 m" counts every record that close, including those of
+other kinds. The tables for the latest import are under that import below.
+
 ## Garbled characters
 
 Some text in the list has been through the wrong character encoding on the
@@ -193,6 +212,124 @@ A tree is marked **Dead** if it has the `dead` tag, a `Year died`, or
   notable; 3 marked Dead.
 - 31 of the trees with photos have no photographer or licence in the
   list, so their Notes carry no photo credit.
+
+### Possible duplicates (iNaturalist records within 8 m, no D suffix)
+
+#### Near a record of the same genus (32)
+
+| Ref | Species | Nearest other record | Its species | Distance | Records within 8 m |
+|---|---|---|---|---|---|
+| 86975 | *Acer platanoides* | 132999 (council) | *Acer platanoides* | 5.3 m | 3 |
+| 85776 | *Acer pseudoplatanus* | 131118 (council) | *Acer pseudoplatanus* | 2.6 m | 4 |
+| 86831 | *Aigeiros* | 86838 (iNat) | *Aigeiros* | 4.9 m | 1 |
+| 86838 | *Aigeiros* | 86831 (iNat) | *Aigeiros* | 4.9 m | 2 |
+| 82137 | *Betula pendula* | 82144 (iNat) | *Betula pendula* | 0.6 m | 2 |
+| 82144 | *Betula pendula* | 82137 (iNat) | *Betula pendula* | 0.6 m | 2 |
+| 86006 | *Castanea sativa* | 132758 (council) | *Castanea sativa* | 7.3 m | 3 |
+| 87001 | *Castanea sativa* | 132758 (council) | *Castanea sativa* | 2.4 m | 2 |
+| 720.1 | *Fagus sylvatica* | 131053 (council) | *Fagus sylvatica 'Rohanii'* | 7.3 m | 2 |
+| 85972 | *Fagus sylvatica* | 131053 (council) | *Fagus sylvatica 'Rohanii'* | 3.2 m | 2 |
+| 80791 | *Fraxinus excelsior* | 80793 (iNat) | *Fraxinus excelsior* | 5.0 m | 4 |
+| 80793 | *Fraxinus excelsior* | 80791 (iNat) | *Fraxinus excelsior* | 5.0 m | 2 |
+| 82163 | *Fraxinus excelsior* | 82166 (iNat) | *Fraxinus excelsior* | 0.4 m | 3 |
+| 82166 | *Fraxinus excelsior* | 82163 (iNat) | *Fraxinus excelsior* | 0.4 m | 3 |
+| 80762 | *Ilex aquifolium* | 130416 (council) | *Ilex aquifolium* | 5.1 m | 2 |
+| 709.1 | *Malus* | 130461 (council) | *Malus hupehensis* | 6.8 m | 3 |
+| 81183 | *Nothofagus alpina* | 86057 (iNat) | *Nothofagus alpina* | 4.5 m | 2 |
+| 86057 | *Nothofagus alpina* | 132871 (council) | *Nothofagus alpina* | 2.8 m | 2 |
+| 701.1 | *Quercus robur* | 81171 (iNat) | *Quercus robur* | 5.4 m | 1 |
+| 706.1 | *Quercus robur* | 719.1 (iNat) | *Quercus robur* | 0.3 m | 2 |
+| 719.1 | *Quercus robur* | 706.1 (iNat) | *Quercus robur* | 0.3 m | 2 |
+| 722.1 | *Quercus robur* | 81160 (iNat) | *Quercus robur* | 2.6 m | 5 |
+| 81160 | *Quercus robur* | 722.1 (iNat) | *Quercus robur* | 2.6 m | 4 |
+| 81171 | *Quercus robur* | 701.1 (iNat) | *Quercus robur* | 5.4 m | 1 |
+| 81221 | *Quercus robur* | 81160 (iNat) | *Quercus robur* | 4.3 m | 3 |
+| 85900 | *Quercus robur* | 722.1 (iNat) | *Quercus robur* | 3.5 m | 4 |
+| 81506 | *Rhamnus cathartica* | 84338 (iNat) | *Rhamnus cathartica* | 4.8 m | 2 |
+| 84338 | *Rhamnus cathartica* | 81506 (iNat) | *Rhamnus cathartica* | 4.8 m | 3 |
+| 86972 | *Robinia pseudoacacia* | 130492 (council) | *Robinia pseudoacacia 'Bessoniana'* | 5.3 m | 1 |
+| 82135 | *Tilia* | 130448 (council) | *Tilia cordata* | 7.6 m | 1 |
+| 86786 | *Tilia* | 131094 (council) | *Tilia cordata* | 3.8 m | 2 |
+| 85790 | *Tilia x europaea* | 131103 (council) | *Tilia x europaea* | 4.0 m | 1 |
+
+#### Near other kinds of tree only (74)
+
+| Ref | Species | Nearest other record | Its species | Distance | Records within 8 m |
+|---|---|---|---|---|---|
+| 704.1 | *Acer campestre* | 705.1 (iNat) | *Prunus avium* | 4.8 m | 2 |
+| 714.1 | *Acer campestre* | 81317 (iNat) | *Fraxinus excelsior* | 2.0 m | 1 |
+| 87854 | *Acer campestre* | 130515 (council) | *Robinia pseudoacacia 'Bessoniana'* | 3.6 m | 1 |
+| 715.1 | *Acer platanoides* | 130400 (council) | *Prunus cerasifera 'Pissardii'* | 3.0 m | 1 |
+| 80851 | *Acer pseudoplatanus* | 131064 (council) | *Fraxinus excelsior* | 5.9 m | 1 |
+| 81066a | *Acer pseudoplatanus* | 131033 (council) | *Aesculus x carnea* | 5.7 m | 1 |
+| 82359 | *Acer pseudoplatanus* | 131091 (council) | *Prunus 'Ukon'* | 4.1 m | 1 |
+| 81066 | *Acer saccharinum* | 88000 (iNat) | *Malus* | 2.3 m | 1 |
+| 89428 | *Aesculus x carnea* | 89643 (iNat) | *Pinus sylvestris* | 0.0 m | 2 |
+| 85615 | *Ailanthus altissima* | 86387 (iNat) | *Rosa* | 6.4 m | 1 |
+| 86807 | *Ailanthus altissima* | 131097 (council) | *Tilia platyphyllos* | 1.7 m | 3 |
+| 88901 | *Betula pendula* | 130394 (council) | *Nothofagus alpina* | 3.3 m | 1 |
+| 717.1 | *Carpinus betulus* | 85778 (iNat) | *Pyracantha* | 4.7 m | 4 |
+| 81135 | *Carpinus betulus* | 130466 (council) | *Platanus x hispanica* | 3.0 m | 2 |
+| 87639 | *Carpinus betulus* | 130394 (council) | *Nothofagus alpina* | 5.2 m | 1 |
+| 88551 | *Ceanothus thyrsiflorus* | 130503 (council) | *Magnolia x soulangeana* | 3.4 m | 4 |
+| 718.1 | *Corylus avellana* | 86807 (iNat) | *Ailanthus altissima* | 2.5 m | 3 |
+| 87894 | *Corylus avellana* | 704.1 (iNat) | *Acer campestre* | 5.3 m | 1 |
+| 89841 | *Cotinus coggygria* | 130517 (council) | *Prunus* | 1.3 m | 1 |
+| 81388 | *Cotoneaster coriaceus* | 130384 (council) | *Prunus* | 0.7 m | 3 |
+| 88583 | *Cotoneaster coriaceus* | 130488 (council) | *Tilia x euchlora* | 3.4 m | 1 |
+| 708.1 | *Crataegus* | 130457 (council) | *Carpinus betulus* | 5.9 m | 2 |
+| 85766 | *Crataegus* | 85763 (iNat) | *Symphoricarpos albus* | 2.7 m | 5 |
+| 88665 | *Crataegus* | 130392 (council) | *Acer pseudoplatanus* | 4.1 m | 2 |
+| 87733 | *Crataegus monogyna* | 131023 (council) | *Platanus x hispanica* | 0.4 m | 1 |
+| 89746 | *Crataegus persimilis* | 131049 (council) | *Platanus x hispanica* | 2.6 m | 1 |
+| 82530 | *Crataegus x lavalleei* | 131137 (council) | *Malus* | 4.7 m | 1 |
+| 84330 | *Crataegus x lavalleei* | 84338 (iNat) | *Rhamnus cathartica* | 4.2 m | 1 |
+| 86730 | *Fagus sylvatica* | 131015 (council) | *Tilia cordata* | 4.7 m | 2 |
+| 88991 | *Fagus sylvatica* | 131118 (council) | *Acer pseudoplatanus* | 1.4 m | 5 |
+| 84864 | *Fatsia japonica* | 83768 (iNat) | *Ulex europaeus* | 4.6 m | 2 |
+| 80769 | *Fraxinus excelsior* | 130384 (council) | *Prunus* | 5.0 m | 2 |
+| 80855 | *Fraxinus excelsior* | 131075 (council) | *Crataegus wattiana* | 7.1 m | 1 |
+| 81317 | *Fraxinus excelsior* | 714.1 (iNat) | *Acer campestre* | 2.0 m | 1 |
+| 86646 | *Ilex aquifolium* | 87664 (iNat) | *Salix* | 2.3 m | 2 |
+| 87785 | *Larix* | 130526 (council) | *Crataegus mollis* | 4.1 m | 3 |
+| 83751 | *Ligustrum lucidum* | 131101 (council) | *Scandosorbus intermedia* | 4.1 m | 2 |
+| 88203 | *Magnolia grandiflora* | 130398 (council) | *Prunus* | 6.7 m | 1 |
+| 87216 | *Magnolia x soulangeana* | 81238 (iNat) | *Quercus ilex* | 1.8 m | 1 |
+| 86769 | *Malus* | 86807 (iNat) | *Ailanthus altissima* | 3.9 m | 3 |
+| 88000 | *Malus* | 81066 (iNat) | *Acer saccharinum* | 2.3 m | 1 |
+| 89643 | *Pinus sylvestris* | 89428 (iNat) | *Aesculus x carnea* | 0.0 m | 2 |
+| 80799 | *Platanus x hispanica* | 131016 (council) | *Tilia cordata* | 5.5 m | 1 |
+| 705.1 | *Prunus avium* | 704.1 (iNat) | *Acer campestre* | 4.8 m | 1 |
+| 712.1 | *Prunus avium* | 82163 (iNat) | *Fraxinus excelsior* | 5.8 m | 2 |
+| 87531 | *Prunus laurocerasus* | 131103 (council) | *Tilia x europaea* | 4.8 m | 2 |
+| 707.1 | *Prunus spinosa* | 130392 (council) | *Acer pseudoplatanus* | 1.7 m | 2 |
+| 80838 | *Prunus spinosa* | 130529 (council) | *Populus x canadensis* | 1.2 m | 2 |
+| 87678 | *Prunus spinosa* | 130391 (council) | *Acer pseudoplatanus* | 6.2 m | 1 |
+| 80735 | *Prunus spinosa?* | 130462 (council) | *Fraxinus excelsior* | 7.5 m | 1 |
+| 85778 | *Pyracantha* | 717.1 (iNat) | *Carpinus betulus* | 4.7 m | 3 |
+| 702.1 | *Quercus ilex* | 130384 (council) | *Prunus* | 6.3 m | 3 |
+| 710.1 | *Quercus ilex* | 130468 (council) | *Acer pseudoplatanus* | 4.9 m | 1 |
+| 81238 | *Quercus ilex* | 87216 (iNat) | *Magnolia x soulangeana* | 1.8 m | 1 |
+| 86814 | *Quercus robur* | 130451 (council) | *Prunus* | 4.1 m | 1 |
+| 86571 | *Quercus robur?* | 131098 (council) | *Sorbus thuringiaca 'Fastigiata'* | 1.4 m | 2 |
+| 84449 | *Robinia pseudoacacia* | 131065 (council) | *Ailanthus altissima* | 7.4 m | 1 |
+| 86976 | *Robinia pseudoacacia* | 130490 (council) | *Malus* | 2.9 m | 2 |
+| 716.1 | *Rosa* | 131117 (council) | *Sorbus aucaparia cv* | 5.1 m | 3 |
+| 86387 | *Rosa* | 85615 (iNat) | *Ailanthus altissima* | 6.4 m | 1 |
+| 87664 | *Salix* | 86646 (iNat) | *Ilex aquifolium* | 2.3 m | 2 |
+| 85763 | *Symphoricarpos albus* | 85766 (iNat) | *Crataegus* | 2.7 m | 5 |
+| 83653 | *Ulex europaeus* | 130507 (council) | *Prunus avium* | 1.3 m | 1 |
+| 83768 | *Ulex europaeus* | 84864 (iNat) | *Fatsia japonica* | 4.6 m | 1 |
+| 721.1 | *Ulmus* | 81506 (iNat) | *Rhamnus cathartica* | 3.1 m | 2 |
+| 81590 | *Ulmus* | 131139 (council) | *Acer pseudoplatanus* | 4.3 m | 1 |
+| 86027 | *Umus* | 131139 (council) | *Acer pseudoplatanus* | 7.1 m | 1 |
+| 80206 | *Viburnum carlesii* | 130422 (council) | *Platanus x hispanica* | 2.1 m | 1 |
+| 83756 | *Viburnum carlesii* | 130423 (council) | *Prunus avium* | 7.7 m | 1 |
+| 84997 | *Viburnum carlesii* | 130424 (council) | *Prunus cerasifera* | 3.5 m | 1 |
+| 80134 | *Viburnum opulus* | 702.1 (iNat) | *Quercus ilex* | 6.4 m | 2 |
+| 80579 | *Viburnum opulus* | 131156 (council) | *Acer pseudoplatanus* | 1.8 m | 1 |
+| 81708 | *Viburnum rhytidophyllum* | 130467 (council) | *Carpinus betulus* | 5.9 m | 1 |
+| 84866 | *Vitis vinifera* | 84864 (iNat) | *Fatsia japonica* | 4.7 m | 1 |
 
 ### Trees moved apart
 
