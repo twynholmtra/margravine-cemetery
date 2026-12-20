@@ -52,7 +52,7 @@ const ENABLE_CONTRIBUTOR_GATE = true;
 // Clive's grouping of species (Sapindaceae, Amygdaleae, Maleae, Others…).
 // See docs/05-database-fields.md#adding-columns-of-your-own.
 const CUSTOM_FIELDS = [
-  { column: 'Group', label: 'Group', inFilter: true, inPopup: true },
+  { column: 'Group', label: 'Group', inFilter: true },
   // Botanical family, from Clive's list (2026-12-20).
   { column: 'Family', label: 'Family', inPopup: true },
   // Clive's record type (Plantae, Insecta, Arachnida, Fungi), as a filter
