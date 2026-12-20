@@ -234,7 +234,6 @@ A tree is marked **Dead** if it has the `dead` tag, a `Year died`, or
 - 241 trees with photos, all with a photo credit; 205 with an iNat link;
   132 with a Description; 502 with a Where; 207 with an accuracy value; 313
   with a Number; 20 notable; 3 marked Dead.
-- Spelling to check: 86027 is *Umus* (should be *Ulmus*).
 
 ### Possible duplicates (iNaturalist records within 8 m, no D suffix)
 
