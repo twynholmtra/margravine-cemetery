@@ -8,7 +8,7 @@ conversion script turns an export of the tree list into rows for the map's
 Sheet.
 
 This page explains what happens to each column on the way. It describes
-the current import (the *13 December 2026* export). The mapping is still
+the current import (the *20 December 2026* export). The mapping is still
 being worked out while the data is checked, and some choices are
 temporary.
 
@@ -16,15 +16,14 @@ temporary.
 
 - **Rows in an older layout:** a row whose last column (`sortorder`) is
   empty is left over from an older layout of the list, pasted below the
-  current rows. Its values sit a column or more to the right of where they
+  current rows. Its values sit one or more columns away from where they
   belong. Each one copies a row that is also in the current layout, so these
   rows are dropped, and the report lists them.
 - **Exact copies:** a row that is the same as another in every column is
   dropped.
 - **Same ref, different values:** rows that share a `ref` but differ are all
-  kept, and the report lists them so they can be checked. Since the
-  13 December list, several records often share a ref on purpose (e.g. seven
-  insect records on one poplar, all `3034D`).
+  kept, and the report lists them so they can be checked. (In the
+  20 December list every ref is unique.)
 
 ## How an import works
 
@@ -61,32 +60,44 @@ edited in the map or the Sheet instead.
 | `TSO link`                   | TSO link                   | |
 | `Wikipedia link`             | Wikipedia link             | These are currently Google searches rather than Wikipedia pages, but the popup still labels them "Wikipedia". |
 | `Identification link`        | Identification link        | Currently empty in the list. |
+| `family`                     | Family                     | A column of the map's own (see *Reference columns*). Shown in the popup. |
+| `ref`                        | Source ref                 | A column of the map's own. The map has its own Ref, calculated from each tree's location, so the list's refs don't need to be unique. A ref ending in `D` (or `D?`) also makes the record **Supplementary** (see *Tags*). |
+| `identifier`                 | Identifier                 | A column of the map's own, for reference in the Sheet. |
+| `Type`                       | Type                       | A column of the map's own (Plantae, Insecta, Arachnida, Fungi; `0` becomes empty). A dropdown filter on the map, for finding the records that aren't of trees. |
+| `CF_location`                | CF location                | A column of the map's own, for reference in the Sheet. |
+| `sortorder`                  | Sort order                 | A column of the map's own. Sorting the Sheet by it puts the council and iNaturalist records for a tree next to each other. |
 
 ### Columns that are converted
 
 | Tree list column             | What happens |
 |------------------------------|--------------|
-| `ref`                        | Added to the end of **Notes** as *"Ref: 3091D."*, so it can be found with the map's search. The map has its own Ref, which it calculates from each tree's location, so the list's refs don't need to be unique. A ref ending in `D` (or `D?`) also makes the record **Supplementary** (see *Tags*). |
 | `feature_location_gr`        | An iNaturalist observation number there (e.g. `iNat189587854`) becomes the tree's **iNat link**, to the observation's page on iNaturalist ("iNat" in the popup), and gives the tree the *iNaturalist* tag. Older lists had this in `ref`, which the script still accepts. |
-| `Description`                | Becomes **Description**, a column of the map's own after Notes, shown in the popup. The list's Markdown is tidied into plain text: `[text](link)` becomes *text (link)*, the `*` and `_` emphasis marks are removed, and paragraphs are run together. |
+| `Description`                | Becomes **Description**, a column of the map's own after Notes, shown in the popup and covered by the map's search. The list's Markdown is tidied into plain text: `[text](link)` becomes *text (link)*, the `*` and `_` emphasis marks are removed, and paragraphs are run together. |
 | `Photos_usable`              | Becomes the map's **Photos**, switched from iNaturalist's *medium* size (500 px) to *large* (1024 px). The `Photos` column is **not** used, because it includes photos with no licence or an unclear one. |
 | `image_owner`, `license`     | When a tree has a photo, a credit is added to **Notes**, e.g. *"Photo: zepchick (CC-BY-NC), via iNaturalist."* CC-BY licences require this credit. |
 | `height`                     | Becomes **Height**, tidied up: `05 to 9.99m` → *5–10 m*. |
 | `spread`                     | Becomes **Spread** (the width of the canopy circle the map can draw), using the **top** of the council band, because the survey is several years old: `0 to 4.99m` → 5, `5 to 9.99m` → 10, `10 to 15m` → 15, `More than 15.1m` → 15 (that band has no top). The band itself is also added to **Notes**, e.g. *"Spread: 5–10 m (council survey band)."*, as a reminder that the circle is an estimate. |
 | `Months (Seasonal interest)` | Month numbers become names: `5` → *May*. |
 | `accuracy`                   | Added to **Notes** as *"Location accuracy: 5 m."* (including `0`), and the tree gets the *Accuracy* tag. |
-| `obs_date`                   | Added to **Notes** as *"Observed: 31 Oct 2023."* |
+| `obs_date`                   | Added to **Notes** as *"Observed: 31 Oct 2023."* Dates in other formats (e.g. `2021/02/20 12:19 PM GMT`) are tidied the same way. |
+| `location_checked`           | `hide`: the record is **left out** of the import, and the report lists it. `missing?`, `wrong?` and `not_found` become tags (see *Tags*). `y`, `n` and `no location` add nothing. |
 | `changed`                    | Becomes a tag. See *Tags* below. |
 | `Tags`                       | See *Tags* below. |
 | `Notes`                      | Kept, with the additions above after it. |
 | `gridref_gr`                 | Used to check, or supply, the tree's location (see *Locations*). A value that isn't a grid reference (some rows have the observation date here) is ignored, and the report lists it. |
 
+### Reference columns
+
+Family, Source ref, Identifier, Type, CF location and Sort order are at
+the far right of the map's Sheet, after *Google Maps link* (added
+20 December 2026). They keep this information visible in the Sheet. Of
+these, only Family (in the popup) and Type (as a filter) appear on the map.
+
 ### Columns not imported (yet)
 
-`family`, `CF_location`, `CF_species`,
-`LBHF_species`, `RSdoc_species_gr`, `RS_comment`, `inat_species`,
-`identifier`, `notable`, `Google link`, `Map link`, `Google Maps link`,
-`TR`, `CF_comment`, `Photos`, `sortorder`.
+`CF_species`, `LBHF_species`, `RSdoc_species_gr`, `RS_comment`,
+`inat_species`, `species_checked` (it repeats the species tags), `Google
+link`, `Map link`, `Google Maps link`, `TR`, `CF_comment`, `Photos`.
 
 Some of these may appear on the map later, either as tags, in Notes, or
 as fields of their own in the tree popup.
@@ -103,13 +114,13 @@ records, which helps when looking for near-duplicates.
 | `iNaturalist`      | *iNaturalist* (also added to every tree with an iNat link, since the 13 December list no longer carries this tag) |
 | `species_assumed`  | *Species assumed* |
 | `species_unsure`   | *Species unsure* |
-| `species_checked`  | *Species checked* |
 | `recent?`          | *Possibly recent planting* |
 | `include`          | *Include* |
 | `supplementary`    | *Supplementary* |
 | `check_location`   | *Check location* |
 | `check_now`        | *Check now* |
-| `location_checked` | *Location checked* |
+| `species_checked`, `location_checked` | Left out (since 20 December 2026). These record a finished check; see *Checking tags* below. |
+| `missing?`, `location_wrong?`, `not_found`, `hide` | Left out, because they repeat the `location_checked` column. |
 | `dead`             | Not a tag. The tree's **Condition** becomes *Dead*, which gives it a grey marker. |
 | `small`, `medium`, `tall`, `bigger` | Left out. The council height band is shown under Height instead. |
 | `added_species`, `added`, `changed`, `spelling`, `renamed`, `unsure` | Left out of Tags, because they repeat the `changed` column, which becomes the tags below. |
@@ -127,6 +138,9 @@ These tags come from other columns:
 | `changed` = `spelling` | *Changed: spelling* |
 | `changed` = `renamed` | *Changed: renamed* |
 | `changed` = `unsure` | *Changed: unsure* |
+| `location_checked` = `missing?` | *Location: missing?* |
+| `location_checked` = `wrong?` | *Location: wrong?* |
+| `location_checked` = `not_found` | *Location: not found* |
 | `ref` ends in `D` or `D?` | *Supplementary*. If the record is also tagged `include`, *Include* is removed, and the report lists it. |
 | `feature_location_gr` holds an iNaturalist observation | *iNaturalist* |
 
@@ -136,6 +150,18 @@ planted* tree with a diamond-shaped marker.
 
 A tag the script doesn't recognise is kept as it is, and the report lists
 it so the mapping can be updated.
+
+### Checking tags
+
+*Check location*, *Check now*, *Species assumed*, *Species unsure* and the
+*Location: …* tags are a to-do list. Once a tree has been checked, remove
+the tag: in the map, with **Edit** in the tree's popup, or in the Sheet.
+A tree with none of these tags left counts as checked, which is why the
+*Species checked* and *Location checked* tags are no longer imported.
+
+To change many trees at once, use the Sheet: filter the Tags column, select
+the rows, and use Find & Replace (e.g. replace `Check location, ` with
+nothing).
 
 ## Possible duplicates: records close together
 
@@ -187,72 +213,38 @@ A tree is marked **Dead** if it has the `dead` tag, a `Year died`, or
   each other, so only one could be clicked. The script moves each extra
   tree **about 1.4 m west** (further if needed) so each one can be clicked.
 
-## The 13 December 2026 import
+## The 20 December 2026 import
 
-- 631 rows in the tree list. 92 were in the older layout (91 iNaturalist
-  records still with `iNat…` refs, and one copy of council tree 130496), so
-  they were dropped. **537 trees** on the map.
-- **Ref ends in D but tagged include** (made Supplementary): 3216D
-  *Crataegus wattiana*, 3271D? *Prunus avium*.
-- **Same observation twice:** iNat404020770 (*Pinus*, ref 3027D) and
-  iNat404306990 each appear in two rows with slightly different values.
-  Both rows are on the map.
-- **Observation date in `gridref_gr`** (ignored): 13 rows, e.g. 3200D,
-  706.1, 3112D, 81708.
+- 615 rows in the tree list. 78 were in the older layout (mostly copies of
+  records under their earlier refs, e.g. 3098D, now 3098.1D), so they were
+  dropped. **522 trees** on the map.
+- **Left out (`location_checked` is `hide`):** 13 records: 130505 *Acer
+  negundo*, 89428 and 87754 *Aesculus x carnea*, 81990 *Ceanothus
+  thyrsiflorus*, 83616 *Corylus avellana*, 88191 *Cotinus coggygria*, 88991
+  *Fagus sylvatica*, 87216 *Magnolia x soulangeana*, 130506 *Malus*, 89643
+  *Pinus sylvestris*, 81771 *Platanus x hispanica*, 86599 *Tilia cordata*,
+  83322 *Tilia*.
 - **Skipped (no location):** 139716TR *Ailanthus altissima*, 139721TR
   *Prunus 'Pink Perfection'*.
-- **Latitude and longitude swapped back:** 3182D *Populus x ontariensis*.
-- **Coordinates tidied:** 81590 *Ulmus* (latitude `51.48832,`).
-- **Placed from grid reference:** 3331.01FOMC *Crataegus monogyna* and
-  3151.01RS *Prunus amygdalus*. Their longitudes in the list are still about
-  178 m too far west, so their grid references are used instead.
-- **Moved west** to separate them from a neighbour: 19 trees (below).
-- 243 trees with photos; 218 with an iNat link; 136 with a Description;
-  516 with a Where; 220 with an accuracy value; 315 with a Number; 20
-  notable; 3 marked Dead.
-- 31 of the trees with photos have no photographer or licence in the
-  list, so their Notes carry no photo credit.
+- **Ref ends in D but tagged include** (made Supplementary): 722.5D
+  *Quercus robur*.
+- No coordinates needed fixing this time: none swapped, tidied, or placed
+  from a grid reference.
+- **Moved west** to separate them from a neighbour: 16 trees (below).
+- 241 trees with photos, all with a photo credit; 205 with an iNat link;
+  132 with a Description; 502 with a Where; 207 with an accuracy value; 313
+  with a Number; 20 notable; 3 marked Dead.
+- Spelling to check: 86027 is *Umus* (should be *Ulmus*).
 
 ### Possible duplicates (iNaturalist records within 8 m, no D suffix)
 
-#### Near a record of the same genus (32)
+#### Near a record of the same genus (1)
 
 | Ref | Species | Nearest other record | Its species | Distance | Records within 8 m |
 |---|---|---|---|---|---|
-| 86975 | *Acer platanoides* | 132999 (council) | *Acer platanoides* | 5.3 m | 3 |
-| 85776 | *Acer pseudoplatanus* | 131118 (council) | *Acer pseudoplatanus* | 2.6 m | 4 |
-| 86831 | *Aigeiros* | 86838 (iNat) | *Aigeiros* | 4.9 m | 1 |
-| 86838 | *Aigeiros* | 86831 (iNat) | *Aigeiros* | 4.9 m | 2 |
-| 82137 | *Betula pendula* | 82144 (iNat) | *Betula pendula* | 0.6 m | 2 |
-| 82144 | *Betula pendula* | 82137 (iNat) | *Betula pendula* | 0.6 m | 2 |
-| 86006 | *Castanea sativa* | 132758 (council) | *Castanea sativa* | 7.3 m | 3 |
-| 87001 | *Castanea sativa* | 132758 (council) | *Castanea sativa* | 2.4 m | 2 |
-| 720.1 | *Fagus sylvatica* | 131053 (council) | *Fagus sylvatica 'Rohanii'* | 7.3 m | 2 |
-| 85972 | *Fagus sylvatica* | 131053 (council) | *Fagus sylvatica 'Rohanii'* | 3.2 m | 2 |
-| 80791 | *Fraxinus excelsior* | 80793 (iNat) | *Fraxinus excelsior* | 5.0 m | 4 |
-| 80793 | *Fraxinus excelsior* | 80791 (iNat) | *Fraxinus excelsior* | 5.0 m | 2 |
-| 82163 | *Fraxinus excelsior* | 82166 (iNat) | *Fraxinus excelsior* | 0.4 m | 3 |
-| 82166 | *Fraxinus excelsior* | 82163 (iNat) | *Fraxinus excelsior* | 0.4 m | 3 |
-| 80762 | *Ilex aquifolium* | 130416 (council) | *Ilex aquifolium* | 5.1 m | 2 |
-| 709.1 | *Malus* | 130461 (council) | *Malus hupehensis* | 6.8 m | 3 |
-| 81183 | *Nothofagus alpina* | 86057 (iNat) | *Nothofagus alpina* | 4.5 m | 2 |
-| 86057 | *Nothofagus alpina* | 132871 (council) | *Nothofagus alpina* | 2.8 m | 2 |
-| 701.1 | *Quercus robur* | 81171 (iNat) | *Quercus robur* | 5.4 m | 1 |
-| 706.1 | *Quercus robur* | 719.1 (iNat) | *Quercus robur* | 0.3 m | 2 |
-| 719.1 | *Quercus robur* | 706.1 (iNat) | *Quercus robur* | 0.3 m | 2 |
-| 722.1 | *Quercus robur* | 81160 (iNat) | *Quercus robur* | 2.6 m | 5 |
-| 81160 | *Quercus robur* | 722.1 (iNat) | *Quercus robur* | 2.6 m | 4 |
-| 81171 | *Quercus robur* | 701.1 (iNat) | *Quercus robur* | 5.4 m | 1 |
-| 81221 | *Quercus robur* | 81160 (iNat) | *Quercus robur* | 4.3 m | 3 |
-| 85900 | *Quercus robur* | 722.1 (iNat) | *Quercus robur* | 3.5 m | 4 |
-| 81506 | *Rhamnus cathartica* | 84338 (iNat) | *Rhamnus cathartica* | 4.8 m | 2 |
-| 84338 | *Rhamnus cathartica* | 81506 (iNat) | *Rhamnus cathartica* | 4.8 m | 3 |
-| 86972 | *Robinia pseudoacacia* | 130492 (council) | *Robinia pseudoacacia 'Bessoniana'* | 5.3 m | 1 |
-| 82135 | *Tilia* | 130448 (council) | *Tilia cordata* | 7.6 m | 1 |
-| 86786 | *Tilia* | 131094 (council) | *Tilia cordata* | 3.8 m | 2 |
-| 85790 | *Tilia x europaea* | 131103 (council) | *Tilia x europaea* | 4.0 m | 1 |
+| 731.1 | *Betula pendula* | 132869 (council) | *Betula pendula* | 4.9 m | 1 |
 
-#### Near other kinds of tree only (74)
+#### Near other kinds of tree only (73)
 
 | Ref | Species | Nearest other record | Its species | Distance | Records within 8 m |
 |---|---|---|---|---|---|
@@ -261,68 +253,67 @@ A tree is marked **Dead** if it has the `dead` tag, a `Year died`, or
 | 87854 | *Acer campestre* | 130515 (council) | *Robinia pseudoacacia 'Bessoniana'* | 3.6 m | 1 |
 | 715.1 | *Acer platanoides* | 130400 (council) | *Prunus cerasifera 'Pissardii'* | 3.0 m | 1 |
 | 80851 | *Acer pseudoplatanus* | 131064 (council) | *Fraxinus excelsior* | 5.9 m | 1 |
-| 81066a | *Acer pseudoplatanus* | 131033 (council) | *Aesculus x carnea* | 5.7 m | 1 |
+| 81607 | *Acer pseudoplatanus* | 131033 (council) | *Aesculus x carnea* | 5.7 m | 1 |
 | 82359 | *Acer pseudoplatanus* | 131091 (council) | *Prunus 'Ukon'* | 4.1 m | 1 |
 | 81066 | *Acer saccharinum* | 88000 (iNat) | *Malus* | 2.3 m | 1 |
-| 89428 | *Aesculus x carnea* | 89643 (iNat) | *Pinus sylvestris* | 0.0 m | 2 |
 | 85615 | *Ailanthus altissima* | 86387 (iNat) | *Rosa* | 6.4 m | 1 |
 | 86807 | *Ailanthus altissima* | 131097 (council) | *Tilia platyphyllos* | 1.7 m | 3 |
 | 88901 | *Betula pendula* | 130394 (council) | *Nothofagus alpina* | 3.3 m | 1 |
 | 717.1 | *Carpinus betulus* | 85778 (iNat) | *Pyracantha* | 4.7 m | 4 |
-| 81135 | *Carpinus betulus* | 130466 (council) | *Platanus x hispanica* | 3.0 m | 2 |
+| 81135 | *Carpinus betulus* | 130466 (council) | *Platanus x hispanica* | 3.0 m | 1 |
 | 87639 | *Carpinus betulus* | 130394 (council) | *Nothofagus alpina* | 5.2 m | 1 |
-| 88551 | *Ceanothus thyrsiflorus* | 130503 (council) | *Magnolia x soulangeana* | 3.4 m | 4 |
+| 88551 | *Ceanothus thyrsiflorus* | 130503 (council) | *Magnolia x soulangeana* | 3.4 m | 3 |
 | 718.1 | *Corylus avellana* | 86807 (iNat) | *Ailanthus altissima* | 2.5 m | 3 |
 | 87894 | *Corylus avellana* | 704.1 (iNat) | *Acer campestre* | 5.3 m | 1 |
 | 89841 | *Cotinus coggygria* | 130517 (council) | *Prunus* | 1.3 m | 1 |
 | 81388 | *Cotoneaster coriaceus* | 130384 (council) | *Prunus* | 0.7 m | 3 |
 | 88583 | *Cotoneaster coriaceus* | 130488 (council) | *Tilia x euchlora* | 3.4 m | 1 |
 | 708.1 | *Crataegus* | 130457 (council) | *Carpinus betulus* | 5.9 m | 2 |
-| 85766 | *Crataegus* | 85763 (iNat) | *Symphoricarpos albus* | 2.7 m | 5 |
+| 85766 | *Crataegus* | 85763 (iNat) | *Symphoricarpos albus* | 2.7 m | 3 |
 | 88665 | *Crataegus* | 130392 (council) | *Acer pseudoplatanus* | 4.1 m | 2 |
 | 87733 | *Crataegus monogyna* | 131023 (council) | *Platanus x hispanica* | 0.4 m | 1 |
 | 89746 | *Crataegus persimilis* | 131049 (council) | *Platanus x hispanica* | 2.6 m | 1 |
 | 82530 | *Crataegus x lavalleei* | 131137 (council) | *Malus* | 4.7 m | 1 |
-| 84330 | *Crataegus x lavalleei* | 84338 (iNat) | *Rhamnus cathartica* | 4.2 m | 1 |
+| 84330 | *Crataegus x lavalleei* | 751.1 (iNat) | *Rhamnus cathartica* | 4.2 m | 1 |
 | 86730 | *Fagus sylvatica* | 131015 (council) | *Tilia cordata* | 4.7 m | 2 |
-| 88991 | *Fagus sylvatica* | 131118 (council) | *Acer pseudoplatanus* | 1.4 m | 5 |
 | 84864 | *Fatsia japonica* | 83768 (iNat) | *Ulex europaeus* | 4.6 m | 2 |
+| 742.1 | *Fraxinus excelsior* | 130496 (council) | *Populus x ontariensis* | 2.0 m | 1 |
+| 743.1 | *Fraxinus excelsior* | 712.1 (iNat) | *Prunus avium* | 6.1 m | 2 |
 | 80769 | *Fraxinus excelsior* | 130384 (council) | *Prunus* | 5.0 m | 2 |
 | 80855 | *Fraxinus excelsior* | 131075 (council) | *Crataegus wattiana* | 7.1 m | 1 |
 | 81317 | *Fraxinus excelsior* | 714.1 (iNat) | *Acer campestre* | 2.0 m | 1 |
 | 86646 | *Ilex aquifolium* | 87664 (iNat) | *Salix* | 2.3 m | 2 |
 | 87785 | *Larix* | 130526 (council) | *Crataegus mollis* | 4.1 m | 3 |
-| 83751 | *Ligustrum lucidum* | 131101 (council) | *Scandosorbus intermedia* | 4.1 m | 2 |
+| 83751 | *Ligustrum lucidum* | 131101 (council) | *Hedlundia intermedia* | 4.1 m | 2 |
 | 88203 | *Magnolia grandiflora* | 130398 (council) | *Prunus* | 6.7 m | 1 |
-| 87216 | *Magnolia x soulangeana* | 81238 (iNat) | *Quercus ilex* | 1.8 m | 1 |
 | 86769 | *Malus* | 86807 (iNat) | *Ailanthus altissima* | 3.9 m | 3 |
 | 88000 | *Malus* | 81066 (iNat) | *Acer saccharinum* | 2.3 m | 1 |
-| 89643 | *Pinus sylvestris* | 89428 (iNat) | *Aesculus x carnea* | 0.0 m | 2 |
 | 80799 | *Platanus x hispanica* | 131016 (council) | *Tilia cordata* | 5.5 m | 1 |
 | 705.1 | *Prunus avium* | 704.1 (iNat) | *Acer campestre* | 4.8 m | 1 |
-| 712.1 | *Prunus avium* | 82163 (iNat) | *Fraxinus excelsior* | 5.8 m | 2 |
-| 87531 | *Prunus laurocerasus* | 131103 (council) | *Tilia x europaea* | 4.8 m | 2 |
+| 712.1 | *Prunus avium* | 743.1 (iNat) | *Fraxinus excelsior* | 6.1 m | 1 |
+| 87531 | *Prunus laurocerasus* | 131103 (council) | *Tilia x europaea* | 4.8 m | 1 |
 | 707.1 | *Prunus spinosa* | 130392 (council) | *Acer pseudoplatanus* | 1.7 m | 2 |
 | 80838 | *Prunus spinosa* | 130529 (council) | *Populus x canadensis* | 1.2 m | 2 |
-| 87678 | *Prunus spinosa* | 130391 (council) | *Acer pseudoplatanus* | 6.2 m | 1 |
 | 80735 | *Prunus spinosa?* | 130462 (council) | *Fraxinus excelsior* | 7.5 m | 1 |
 | 85778 | *Pyracantha* | 717.1 (iNat) | *Carpinus betulus* | 4.7 m | 3 |
 | 702.1 | *Quercus ilex* | 130384 (council) | *Prunus* | 6.3 m | 3 |
 | 710.1 | *Quercus ilex* | 130468 (council) | *Acer pseudoplatanus* | 4.9 m | 1 |
-| 81238 | *Quercus ilex* | 87216 (iNat) | *Magnolia x soulangeana* | 1.8 m | 1 |
+| 706.1 | *Quercus robur* | 131050 (council) | *Robinia pseudacacia 'Fastigiata'* | 6.4 m | 1 |
+| 722.1 | *Quercus robur* | 131041 (council) | *Ailanthus altissima* | 3.6 m | 2 |
+| 86571 | *Quercus robur* | 131098 (council) | *Sorbus thuringiaca 'Fastigiata'* | 1.4 m | 2 |
 | 86814 | *Quercus robur* | 130451 (council) | *Prunus* | 4.1 m | 1 |
-| 86571 | *Quercus robur?* | 131098 (council) | *Sorbus thuringiaca 'Fastigiata'* | 1.4 m | 2 |
+| 751.1 | *Rhamnus cathartica* | 84330 (iNat) | *Crataegus x lavalleei* | 4.2 m | 2 |
 | 84449 | *Robinia pseudoacacia* | 131065 (council) | *Ailanthus altissima* | 7.4 m | 1 |
 | 86976 | *Robinia pseudoacacia* | 130490 (council) | *Malus* | 2.9 m | 2 |
 | 716.1 | *Rosa* | 131117 (council) | *Sorbus aucaparia cv* | 5.1 m | 3 |
 | 86387 | *Rosa* | 85615 (iNat) | *Ailanthus altissima* | 6.4 m | 1 |
 | 87664 | *Salix* | 86646 (iNat) | *Ilex aquifolium* | 2.3 m | 2 |
-| 85763 | *Symphoricarpos albus* | 85766 (iNat) | *Crataegus* | 2.7 m | 5 |
+| 85763 | *Symphoricarpos albus* | 85766 (iNat) | *Crataegus* | 2.7 m | 3 |
 | 83653 | *Ulex europaeus* | 130507 (council) | *Prunus avium* | 1.3 m | 1 |
 | 83768 | *Ulex europaeus* | 84864 (iNat) | *Fatsia japonica* | 4.6 m | 1 |
-| 721.1 | *Ulmus* | 81506 (iNat) | *Rhamnus cathartica* | 3.1 m | 2 |
+| 721.1 | *Ulmus* | 751.1 (iNat) | *Rhamnus cathartica* | 6.1 m | 1 |
 | 81590 | *Ulmus* | 131139 (council) | *Acer pseudoplatanus* | 4.3 m | 1 |
-| 86027 | *Umus* | 131139 (council) | *Acer pseudoplatanus* | 7.1 m | 1 |
+| 86027 | *Ulmus* | 131139 (council) | *Acer pseudoplatanus* | 7.1 m | 1 |
 | 80206 | *Viburnum carlesii* | 130422 (council) | *Platanus x hispanica* | 2.1 m | 1 |
 | 83756 | *Viburnum carlesii* | 130423 (council) | *Prunus avium* | 7.7 m | 1 |
 | 84997 | *Viburnum carlesii* | 130424 (council) | *Prunus cerasifera* | 3.5 m | 1 |
@@ -336,27 +327,24 @@ A tree is marked **Dead** if it has the `dead` tag, a `Year died`, or
 | Moved tree | Moved by | Too close to |
 |---|---|---|
 | 715.2D *Acer platanoides* | 1.4 m | 715.1 *Acer platanoides* |
-| 132868 *Betula pendula* | 1.4 m | 130436 *Aria edulis* (same coordinates) |
-| 82137 *Betula pendula* | 1.4 m | 82144 *Betula pendula* |
+| 132868 *Betula pendula* | 1.4 m | 130436 *Aria edulis* |
+| 731.1 *Betula pendula* | 1.4 m | 731.2D *Betula pendula* |
 | 717.2D *Carpinus betulus* | 1.4 m | 717.1 *Carpinus betulus* |
 | 708.3D *Crataegus* | 1.4 m | 708.2D *Crataegus* |
 | 708.4D *Crataegus* | 2.8 m | 708.1 *Crataegus* |
-| 720.2D *Fagus sylvatica* | 1.4 m | 720.1 *Fagus sylvatica* |
-| 130403 *Liquidambar styraciflua* | 1.4 m | 132866 *Betula utilis 'Jjacquemontii'* (same coordinates) |
-| 89643 *Pinus sylvestris* | 1.4 m | 89428 *Aesculus x carnea* (same coordinates) |
-| 3027D *Pinus sylvestris* | 1.4 m | 3027D *Pinus sylvestris* (the same observation, iNat404020770, twice) |
+| 130403 *Liquidambar styraciflua* | 1.4 m | 132866 *Betula utilis subsp. jacquemontii* |
 | 131023 *Platanus x hispanica* | 1.4 m | 87733 *Crataegus monogyna* |
-| 3206D *Prunus x sieboldii?* | 1.4 m | 131013 *Prunus x schmittii* (same coordinates) |
-| 130415 *Quercus ilex* | 1.4 m | 132867 *Ilex aquifolium* (same coordinates) |
-| 706.2D *Quercus robur* | 1.4 m | 706.4D *Quercus robur?* |
-| 719.1 *Quercus robur* | 1.4 m | 706.1 *Quercus robur* |
-| 719.2D *Quercus robur* | 2.8 m | 706.1 *Quercus robur* |
+| 3196.1D *Prunus x sieboldii* | 1.4 m | 131013 *Prunus x sieboldii* |
+| 130415 *Quercus ilex* | 1.4 m | 132867 *Ilex aquifolium* |
+| 706.2D *Quercus robur* | 1.4 m | 706.6D *Quercus robur* |
+| 706.4D *Quercus robur* | 1.4 m | 706.1 *Quercus robur* |
+| 706.5D *Quercus robur* | 2.8 m | 706.1 *Quercus robur* |
 | 701.2D *Quercus robur* | 1.4 m | 701.1 *Quercus robur* |
 | 716.2D *Rosa* | 1.4 m | 716.1 *Rosa* |
 | 716.3D *Rosa* | 2.8 m | 716.1 *Rosa* |
 
-Most of these are iNaturalist records of insects or galls on the same tree,
-already marked as supplementary (`D`). The ones worth checking in the list
-are the **different species at exactly the same coordinates** (5 pairs),
-which are probably separate trees whose locations have been rounded or
-copied from one to the other.
+Most of these are iNaturalist records on the same tree, already marked as
+supplementary (`D`). The ones worth checking in the list are the
+**different species very close together** (4 pairs), which are
+probably separate trees whose locations have been rounded or copied from
+one to the other.
