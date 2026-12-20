@@ -48,7 +48,7 @@ edited in the map or the Sheet instead.
 | `Number`                     | Number                     | Shown in the tree's popup. |
 | `Scientific name`            | Scientific name            | The first word (the genus) decides the marker colour. |
 | `Common name`                | Common name                | The script also accepts the earlier spelling, `Commmon name`. |
-| `Short name`                 | Short name                 | Decides the label next to each marker, and the Short name filter. |
+| `Short name`                 | Short name                 | Decides the label next to each marker, and the Short name filter. A `0` is treated as empty and filled from the other trees of the same species, if they agree (the report lists it). |
 | `group`                      | Group                      | A column of the map's own, after Short name. Shown in the popup and as a dropdown filter. |
 | `where`                      | Where                      | A column of the map's own, after Longitude, e.g. `NE::171`. For reading the Sheet; not shown on the map. |
 | `Other names`                | Other names                | Currently empty in the list. |
@@ -61,7 +61,7 @@ edited in the map or the Sheet instead.
 | `Wikipedia link`             | Wikipedia link             | These are currently Google searches rather than Wikipedia pages, but the popup still labels them "Wikipedia". |
 | `Identification link`        | Identification link        | Currently empty in the list. |
 | `family`                     | Family                     | A column of the map's own (see *Reference columns*). Shown in the popup. |
-| `ref`                        | Source ref                 | A column of the map's own. The map has its own Ref, calculated from each tree's location, so the list's refs don't need to be unique. A ref ending in `D` (or `D?`) also makes the record **Supplementary** (see *Tags*). |
+| `ref`                        | Source ref                 | A column of the map's own. Shown in the popup as **ID**, and after the Number in marker labels; also covered by the search. The map has its own Ref, calculated from each tree's location, so the list's refs don't need to be unique. A ref ending in `D` (or `D?`) also makes the record **Supplementary** (see *Tags*). |
 | `identifier`                 | Identifier                 | A column of the map's own, for reference in the Sheet. |
 | `Type`                       | Type                       | A column of the map's own (Plantae, Insecta, Arachnida, Fungi; `0` becomes empty). A dropdown filter on the map, for finding the records that aren't of trees. |
 | `CF_location`                | CF location                | A column of the map's own, for reference in the Sheet. |
@@ -91,7 +91,8 @@ edited in the map or the Sheet instead.
 Family, Source ref, Identifier, Type, CF location and Sort order are at
 the far right of the map's Sheet, after *Google Maps link* (added
 20 December 2026). They keep this information visible in the Sheet. Of
-these, only Family (in the popup) and Type (as a filter) appear on the map.
+these, Source ref (as *ID*, in the popup and labels), Family (in the popup)
+and Type (as a filter) appear on the map.
 
 ### Columns not imported (yet)
 
@@ -215,9 +216,11 @@ A tree is marked **Dead** if it has the `dead` tag, a `Year died`, or
 
 ## The 20 December 2026 import
 
-- 615 rows in the tree list. 78 were in the older layout (mostly copies of
-  records under their earlier refs, e.g. 3098D, now 3098.1D), so they were
-  dropped. **522 trees** on the map.
+This is the second export of 20 December, with Clive's corrections to
+88901, 752 and 132869.
+
+- 537 rows in the tree list, all in the current layout. **522 trees** on
+  the map.
 - **Left out (`location_checked` is `hide`):** 13 records: 130505 *Acer
   negundo*, 89428 and 87754 *Aesculus x carnea*, 81990 *Ceanothus
   thyrsiflorus*, 83616 *Corylus avellana*, 88191 *Cotinus coggygria*, 88991
@@ -230,6 +233,10 @@ A tree is marked **Dead** if it has the `dead` tag, a `Year died`, or
   *Quercus robur*.
 - No coordinates needed fixing this time: none swapped, tidied, or placed
   from a grid reference.
+- **Short name `0` filled from the same species:** 88901 *Betula pendula*
+  → Birch.
+- **`location_checked` not recognised:** 3082.01.1 *Betula pendula* has
+  `333333333333` (ignored).
 - **Moved west** to separate them from a neighbour: 16 trees (below).
 - 241 trees with photos, all with a photo credit; 205 with an iNat link;
   132 with a Description; 502 with a Where; 207 with an accuracy value; 313
@@ -241,9 +248,9 @@ A tree is marked **Dead** if it has the `dead` tag, a `Year died`, or
 
 | Ref | Species | Nearest other record | Its species | Distance | Records within 8 m |
 |---|---|---|---|---|---|
-| 731.1 | *Betula pendula* | 132869 (council) | *Betula pendula* | 4.9 m | 1 |
+| 3082.01.1 | *Betula pendula* | 132869 (council) | *Betula pendula* | 4.9 m | 1 |
 
-#### Near other kinds of tree only (73)
+#### Near other kinds of tree only (71)
 
 | Ref | Species | Nearest other record | Its species | Distance | Records within 8 m |
 |---|---|---|---|---|---|
@@ -313,9 +320,7 @@ A tree is marked **Dead** if it has the `dead` tag, a `Year died`, or
 | 721.1 | *Ulmus* | 751.1 (iNat) | *Rhamnus cathartica* | 6.1 m | 1 |
 | 81590 | *Ulmus* | 131139 (council) | *Acer pseudoplatanus* | 4.3 m | 1 |
 | 86027 | *Ulmus* | 131139 (council) | *Acer pseudoplatanus* | 7.1 m | 1 |
-| 80206 | *Viburnum carlesii* | 130422 (council) | *Platanus x hispanica* | 2.1 m | 1 |
-| 83756 | *Viburnum carlesii* | 130423 (council) | *Prunus avium* | 7.7 m | 1 |
-| 84997 | *Viburnum carlesii* | 130424 (council) | *Prunus cerasifera* | 3.5 m | 1 |
+| 752.1 | *Viburnum carlesii* | 130424 (council) | *Prunus cerasifera* | 3.5 m | 1 |
 | 80134 | *Viburnum opulus* | 702.1 (iNat) | *Quercus ilex* | 6.4 m | 2 |
 | 80579 | *Viburnum opulus* | 131156 (council) | *Acer pseudoplatanus* | 1.8 m | 1 |
 | 81708 | *Viburnum rhytidophyllum* | 130467 (council) | *Carpinus betulus* | 5.9 m | 1 |
@@ -327,7 +332,7 @@ A tree is marked **Dead** if it has the `dead` tag, a `Year died`, or
 |---|---|---|
 | 715.2D *Acer platanoides* | 1.4 m | 715.1 *Acer platanoides* |
 | 132868 *Betula pendula* | 1.4 m | 130436 *Aria edulis* |
-| 731.1 *Betula pendula* | 1.4 m | 731.2D *Betula pendula* |
+| 3082.01.1 *Betula pendula* | 1.4 m | 3082.01.2D *Betula pendula* |
 | 717.2D *Carpinus betulus* | 1.4 m | 717.1 *Carpinus betulus* |
 | 708.3D *Crataegus* | 1.4 m | 708.2D *Crataegus* |
 | 708.4D *Crataegus* | 2.8 m | 708.1 *Crataegus* |
